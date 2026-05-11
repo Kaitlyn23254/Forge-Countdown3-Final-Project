@@ -10,6 +10,8 @@ export default function App() {
   const [currentWeather, setCurrentWeather] = useState(null)
   const [hourlyForecast, setHourlyForecast] = useState(null)
   const [dailyForecast, setDailyForecast] = useState(null)
+  const [news, setNews] = useState([])
+  const [visibleCount, setVisibleCount] = useState(5)
 
   //helper function grouping 3 hours of data into days for the daily forecast
   function groupByDay(slots) {
@@ -97,6 +99,13 @@ export default function App() {
 
       const grouped = groupByDay(hourly.list)
       setDailyForecast(grouped)
+
+      const nytRes = await fetch(
+        `https://api.nytimes.com/svc/mostpopular/v2/viewed/1.json?api-key=${import.meta.env.VITE_NYT_KEY}`
+      )
+      const nytData = await nytRes.json()
+      setNews(nytData.results || [])
+      setVisibleCount(5)
     } catch (err) {
       console.error('Weather fetch failed', err)
       setSearchError(err?.message || 'Search failed. Please try again.')
@@ -126,6 +135,34 @@ export default function App() {
           daily={dailyForecast}
           cityName={location.label}
         />
+      )}
+      {news.length > 0 && (
+        <section>
+          <h2>Top New York Times Articles</h2>
+          <ul>
+            {news.slice(0, visibleCount).map((article) => (
+              <li key={article.id}>
+                <h3>{article.title}</h3>
+                <p>{article.byline || 'By New York Times'}</p>
+                {article.media?.[0]?.['media-metadata']?.length > 0 && (
+                  <img
+                    src={article.media[0]['media-metadata'][2]?.url || article.media[0]['media-metadata'][0]?.url}
+                    alt={article.title}
+                  />
+                )}
+                <p>{article.abstract}</p>
+                <a href={article.url} target="_blank" rel="noreferrer">
+                  Read the rest on NYT
+                </a>
+              </li>
+            ))}
+          </ul>
+          {visibleCount < news.length && (
+            <button type="button" onClick={() => setVisibleCount(prev => prev + 5)}>
+              See more top articles
+            </button>
+          )}
+        </section>
       )}
     </div>
   )
