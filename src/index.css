@@ -1,0 +1,189 @@
+* {
+	box-sizing: border-box;
+}
+
+:root {
+	color: #102033;
+	background: #eef4fb;
+	font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+	line-height: 1.5;
+	font-weight: 400;
+}
+
+button,
+input {
+	font: inherit;
+}
+
+button {
+	cursor: pointer;
+}
+
+#root {
+	min-height: 100vh;
+}
+
+.app-shell {
+	max-width: 1080px;
+	margin: 0 auto;
+	padding: 32px 20px 48px;
+}
+
+.page-intro {
+	margin-bottom: 20px;
+}
+
+.search-form {
+	display: flex;
+	margin-bottom: 20px;
+}
+
+.search-input {
+	flex: 1 1 320px;
+	padding: 12px 14px;
+	border: 1px solid #b8c7d9;
+	border-radius: 12px;
+	background: rgba(255, 255, 255, 0.95);
+	color: #102033;
+	box-shadow: 0 8px 24px rgba(16, 32, 51, 0.06);
+}
+
+.search-input:focus {
+	outline: none;
+	border-color: #7099d2;
+	box-shadow: 0 0 0 3px rgba(98, 134, 184, 0.2);
+}
+
+.search-button {
+	padding: 12px 18px;
+	border: 0;
+	border-radius: 12px;
+	background: linear-gradient(180deg, #2e5f93 0%, #244a73 100%);
+	color: #fff;
+	font-weight: 600;
+	box-shadow: 0 10px 24px rgba(36, 74, 115, 0.18);
+}
+
+.search-button:hover {
+	filter: brightness(1.35);
+}
+
+.error-text {
+	color: #a03939;
+}
+
+.weather-section {
+	display: grid;
+	gap: 16px;
+}
+
+.weather-section h2,
+.news-section h2 {
+	margin: 12px 0 0;
+	font-size: 1.75rem;
+}
+
+.weather-panel,
+.news-section {
+	padding: 18px;
+	border: 1px solid #d7e1ec;
+	border-radius: 18px;
+	background: rgba(255, 255, 255, 0.82);
+	box-shadow: 0 14px 40px rgba(16, 32, 51, 0.08);
+}
+
+.weather-panel h3,
+.news-card h3 {
+	margin-top: 0;
+}
+
+.weather-current {
+	display: grid;
+	gap: 8px;
+	justify-items: start;
+}
+
+.weather-temp-wrap {
+	display: block;
+}
+
+.weather-icon {
+	width: 80px;
+	height: 80px;
+}
+
+.weather-icon-small {
+	width: 48px;
+	height: 48px;
+}
+
+.weather-hourly,
+.weather-daily {
+	display: grid;
+	gap: 12px;
+}
+
+.hourly-slot,
+.daily-slot {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	flex-wrap: wrap;
+}
+
+.news-section {
+	margin-top: 24px;
+}
+
+.news-list {
+	list-style: none;
+	padding: 0;
+	margin: 0;
+	display: grid;
+	gap: 16px;
+}
+
+.news-card {
+	padding: 16px;
+	border: 1px solid #d7e1ec;
+	border-radius: 14px;
+	background: #fff;
+}
+
+.news-card img {
+	display: block;
+	width: 100%;
+	max-width: 420px;
+	height: auto;
+	margin: 12px 0;
+	border-radius: 12px;
+}
+
+.news-card a {
+	color: #244a73;
+	font-weight: 600;
+}
+
+.news-section button {
+	margin-top: 16px;
+	padding: 10px 16px;
+	border: 1px solid #b8c7d9;
+	border-radius: 10px;
+	background: #fff;
+	color: #102033;
+}
+
+@media (max-width: 640px) {
+	.app-shell {
+		padding: 20px 14px 40px;
+	}
+
+	.search-form {
+		flex-direction: column;
+		align-items: stretch;
+	}
+
+	.search-button {
+		width: 100%;
+	}
+}

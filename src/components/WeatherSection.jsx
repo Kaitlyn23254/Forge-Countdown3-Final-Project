@@ -3,13 +3,6 @@ export default function WeatherSection({ current, hourly, daily, cityName }) {
     return <div>No weather data available</div>
   }
 
-  const sectionStyle = {
-    border: '1px solid #ddd',
-    borderRadius: '8px',
-    padding: '12px',
-    marginTop: '12px'
-  }
-
   const temp = Math.round(current.main.temp)
   const feels = Math.round(current.main.feels_like)
   const description = current.weather[0].description
@@ -17,17 +10,17 @@ export default function WeatherSection({ current, hourly, daily, cityName }) {
   const nextDaySlots = daily[1] || []
 
   return (
-    <div>
+    <div className="weather-section">
       <h2>{cityName}</h2>
-      <div style={sectionStyle}>
+      <div className="weather-panel weather-current">
         <h3>Current Weather</h3>
-        <img src={`https://openweathermap.org/img/wn/${icon}@2x.png`} alt={description} />
-        <div>
+        <img className="weather-icon" src={`https://openweathermap.org/img/wn/${icon}@2x.png`} alt={description} />
+        <div className="weather-temp-wrap">
           <span>{temp}°F, feels like {feels}°F</span>
         </div>
         <p>{description}</p>
       </div>
-      <div style={sectionStyle}>
+      <div className="weather-panel weather-hourly">
         <h3>Next Day 3-Hour Forecast</h3>
         {nextDaySlots.length === 0 && <p>No next-day forecast available yet.</p>}
         {nextDaySlots.map((slot) => {
@@ -40,16 +33,16 @@ export default function WeatherSection({ current, hourly, daily, cityName }) {
           const slotDescription = slot.weather[0].description
 
           return (
-            <div key={slot.dt}>
+            <div className="hourly-slot" key={slot.dt}>
               <span>{slotTime}</span>{' '}
-              <img src={`https://openweathermap.org/img/wn/${slotIcon}.png`} alt={slotDescription} />{' '}
+              <img className="weather-icon weather-icon-small" src={`https://openweathermap.org/img/wn/${slotIcon}.png`} alt={slotDescription} />{' '}
               <span>{slotTemp}°F</span>{' '}
               <span>{slotDescription}</span>
             </div>
           )
         })}
       </div>
-      <div style={sectionStyle}>
+      <div className="weather-panel weather-daily">
         <h3>Next 5 Days</h3>
         {daily.map((daySlots, i) => {
           const temps = daySlots.map(s => s.main.temp)
@@ -59,9 +52,9 @@ export default function WeatherSection({ current, hourly, daily, cityName }) {
           const dt = daySlots[0].dt
 
           return (
-            <div key={i}>
+            <div className="daily-slot" key={i}>
               <span>{i === 0 ? 'Today' : new Date(dt * 1000).toLocaleDateString()}</span>
-              <img src={`https://openweathermap.org/img/wn/${dayIcon}.png`} alt="" />
+              <img className="weather-icon weather-icon-small" src={`https://openweathermap.org/img/wn/${dayIcon}.png`} alt="" />
               <span>{high}° / {low}°</span>
             </div>
           )

@@ -115,19 +115,23 @@ export default function App() {
   }
 
   return (
-    <div>
-      <form onSubmit={handleSearch}>
+    <div className="app-shell">
+      <header className="page-intro">
+        <h1>Get the local weather and news</h1>
+      </header>
+      <form className="search-form" onSubmit={handleSearch}>
         <input
+          className="search-input"
           type="text"
           value={city}
           onChange={e => setCity(e.target.value)}
           placeholder="Enter address, city, or zip"
         />
-        <button type="submit">Search</button>
+        <button className="search-button" type="submit">Search</button>
       </form>
-      {loading && <p>Loading...</p>}
-      {searchError && <p>{searchError}</p>}
-      {location && <p>Found: {location.label} ({location.lat}, {location.lon})</p>}
+      {loading && <p className="status-text">Loading...</p>}
+      {searchError && <p className="status-text error-text">{searchError}</p>}
+      {location && <p className="status-text">Found: {location.label} ({location.lat}, {location.lon})</p>}
       {currentWeather && (
         <WeatherSection
           current={currentWeather}
@@ -137,11 +141,11 @@ export default function App() {
         />
       )}
       {news.length > 0 && (
-        <section>
+        <section className="news-section">
           <h2>Top New York Times Articles</h2>
-          <ul>
+          <ul className="news-list">
             {news.slice(0, visibleCount).map((article) => (
-              <li key={article.id}>
+              <li className="news-card" key={article.id}>
                 <h3>{article.title}</h3>
                 <p>{article.byline || 'By New York Times'}</p>
                 {article.media?.[0]?.['media-metadata']?.length > 0 && (
